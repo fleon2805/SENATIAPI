@@ -1,6 +1,6 @@
 # API de Consulta de Clientes SENATI
 
-API demostrativa para consultar los datos principales de multiples clientes mediante su codigo.
+API demostrativa para consultar el codigo y nombre completo de multiples clientes mediante su codigo.
 
 ## Requisitos
 
@@ -36,6 +36,7 @@ El codigo debe contener exactamente 9 numeros. La API no esta limitada a un solo
 
 - `000000375`
 - `001079652`
+- `001444444`
 
 Ejemplo:
 
@@ -48,13 +49,11 @@ Respuesta `200`:
 ```json
 {
   "codigoCliente": "000000375",
-  "nombreCompleto": "Cliente Demo SENATI",
-  "zonal": "Lima Centro",
-  "areaGerencia": "Gerencia de Atención al Cliente"
+  "nombreCompleto": "MIGUEL ALBERTO CHAPILLIQUEN REQUEJO"
 }
 ```
 
-El proyecto usa varios datos en memoria solo para la demostracion. En un ambiente real, `src/data.js` debe reemplazarse por un repositorio conectado a la fuente oficial, sin cambiar el contrato del endpoint.
+La respuesta no incluye zonal ni area de gerencia. El proyecto usa varios datos en memoria solo para la demostracion. En un ambiente real, `src/data.js` debe reemplazarse o conectarse al endpoint/repositorio oficial de produccion, conservando el contrato de respuesta.
 
 ## Publicacion en Render
 

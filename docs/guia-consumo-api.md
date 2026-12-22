@@ -57,12 +57,13 @@ El codigo debe enviarse como texto para conservar los ceros iniciales. Por ejemp
 
 Estos son los codigos disponibles actualmente en el ambiente demo:
 
-| Codigo | Nombre completo | Zonal | Area de gerencia |
-|---|---|---|---|
-| `000000375` | MIGUEL ALBERTO CHAPILLIQUEN REQUEJO | Lima Centro | Gerencia de Atención al Cliente |
-| `001079652` | CARLOS ALBERTO DAMACEN SANCHEZ | Lima Norte | Gerencia de Atención al Cliente |
+| Codigo | Nombre completo |
+|---|---|
+| `000000375` | MIGUEL ALBERTO CHAPILLIQUEN REQUEJO |
+| `001079652` | CARLOS ALBERTO DAMACEN SANCHEZ |
+| `001444444` | JUAN CARLOS PEREZ MENDOZA |
 
-La API no esta limitada a estos dos codigos. En produccion, los registros deben provenir de la fuente oficial del cliente.
+Estos son codigos de prueba y la API no esta limitada a ellos. En produccion, los registros deben provenir de la fuente oficial del cliente.
 
 ## 5. Consulta exitosa
 
@@ -79,9 +80,7 @@ Respuesta HTTP `200 OK`:
 ```json
 {
   "codigoCliente": "000000375",
-  "nombreCompleto": "MIGUEL ALBERTO CHAPILLIQUEN REQUEJO",
-  "zonal": "Lima Centro",
-  "areaGerencia": "Gerencia de Atención al Cliente"
+  "nombreCompleto": "MIGUEL ALBERTO CHAPILLIQUEN REQUEJO"
 }
 ```
 
@@ -98,9 +97,7 @@ Respuesta HTTP `200 OK`:
 ```json
 {
   "codigoCliente": "001079652",
-  "nombreCompleto": "CARLOS ALBERTO DAMACEN SANCHEZ",
-  "zonal": "Lima Norte",
-  "areaGerencia": "Gerencia de Atención al Cliente"
+  "nombreCompleto": "CARLOS ALBERTO DAMACEN SANCHEZ"
 }
 ```
 
@@ -196,7 +193,7 @@ El servicio demo no implementa actualmente autenticacion, rate limiting ni un fo
 1. Consultar `GET /health` para verificar disponibilidad.
 2. Enviar el codigo como string de 9 digitos.
 3. Revisar el codigo HTTP antes de leer los campos de negocio.
-4. Para `200`, procesar `nombreCompleto`, `zonal` y `areaGerencia`.
+4. Para `200`, procesar `codigoCliente` y `nombreCompleto`. La respuesta no incluye zonal ni area de gerencia.
 5. Para `400`, corregir el formato del codigo.
 6. Para `404`, informar que el cliente no fue encontrado.
 7. Registrar el identificador de la consulta y el estado, sin guardar datos sensibles innecesarios.

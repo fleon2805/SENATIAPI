@@ -28,8 +28,8 @@ app.get("/openapi.json", (_request, response) => {
  *   get:
  *     tags:
  *       - Clientes
- *     summary: Consulta los datos principales de un cliente
- *     description: Devuelve nombre completo, zonal y area de gerencia para cualquiera de los clientes registrados, usando un codigo numerico de exactamente 9 digitos.
+ *     summary: Consulta los datos personales de un cliente
+ *     description: Devuelve el codigo de cliente y el nombre completo para un codigo numerico de exactamente 9 digitos. No incluye zonal ni area de gerencia.
  *     parameters:
  *       - in: path
  *         name: codigoCliente
@@ -42,6 +42,21 @@ app.get("/openapi.json", (_request, response) => {
  *     responses:
  *       200:
  *         description: Cliente encontrado.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               additionalProperties: false
+ *               required:
+ *                 - codigoCliente
+ *                 - nombreCompleto
+ *               properties:
+ *                 codigoCliente:
+ *                   type: string
+ *                   example: '001444444'
+ *                 nombreCompleto:
+ *                   type: string
+ *                   example: JUAN CARLOS PEREZ MENDOZA
  *       400:
  *         description: El codigo no cumple el formato requerido.
  *       404:
@@ -65,7 +80,10 @@ app.get("/api/v1/clientes/:codigoCliente", (request, response) => {
     });
   }
 
-  return response.json(client);
+  return response.json({
+    codigoCliente: client.codigoCliente,
+    nombreCompleto: client.nombreCompleto
+  });
 });
 
 app.use((_request, response) => {

@@ -17,10 +17,7 @@ Solicitar al cliente la informacion y autorizaciones necesarias para integrar la
 1. URL base del ambiente de pruebas.
 2. URL base del ambiente productivo, cuando corresponda.
 3. Confirmacion de que el codigo de cliente siempre tiene 9 digitos numericos.
-4. Fuente oficial de los campos y sus nombres funcionales:
-   - Nombre completo.
-   - Zonal.
-   - Area de gerencia.
+4. Fuente oficial del codigo de cliente y el nombre completo.
 5. Reglas de acceso, IPs permitidas y metodo de autenticacion.
 6. Contacto tecnico para incidencias y horario de soporte.
 7. Volumen esperado de consultas y limite de solicitudes por minuto.
@@ -46,6 +43,6 @@ curl --request GET \
 
 - El servicio responde solo por HTTPS en produccion.
 - Swagger UI esta disponible en `/docs`.
-- El endpoint devuelve los tres campos acordados con nombres estables.
+- El endpoint devuelve `codigoCliente` y `nombreCompleto` con nombres estables, sin zonal ni area de gerencia.
 - Se registran errores sin exponer datos sensibles.
 - Se valida el comportamiento con un codigo valido, uno invalido y uno inexistente.
